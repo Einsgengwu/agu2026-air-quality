@@ -66,3 +66,69 @@ video.addEventListener('error', () => {
   showStatus('The video could not load. Tap Play video to try again, or choose Open video.');
 });
 
+const likeButton = document.querySelector('#like-button');
+const likeCount = document.querySelector('#like-count');
+const likeStatus = document.querySelector('#like-status');
+const likeApi = 'https://countapi.mileshilliard.com/api/v1';
+const likeCounterKey = 'agu2026_air_quality_interest_6c04494_v1';
+const likeStorageKey = 'agu2026-like-6c04494';
+
+function hasLiked() {
+  try { return localStorage.getItem(likeStorageKey) === '1'; }
+  catch { return false; }
+}
+function rememberLike() {
+  try { localStorage.setItem(likeStorageKey, '1'); }
+  catch { /* The shared count still works when local storage is unavailable. */ }
+}
+function showLikeStatus(message) {
+  likeStatus.textContent = message;
+  likeStatus.hidden = false;
+}
+function displayLikeCount(value) {
+  likeCount.textContent = Number(value).toLocaleString('en-US');
+}
+function setLikedState() {
+  likeButton.disabled = true;
+  likeButton.setAttribute('aria-pressed', 'true');
+  likeButton.querySelector('span').textContent = 'Liked — thank you';
+}
+async function loadLikeCount() {
+  try {
+    const response = await fetch(`${likeApi}/get/${likeCounterKey}`, { cache: 'no-store' });
+    if (response.status === 404) {
+      displayLikeCount(0);
+      return;
+    }
+    if (!response.ok) throw new Error('Like counter unavailable');
+    const data = await response.json();
+    displayLikeCount(data.value);
+  } catch {
+    likeCount.textContent = '—';
+  }
+}
+
+likeButton.addEventListener('click', async () => {
+  if (hasLiked()) {
+    setLikedState();
+    return;
+  }
+  likeButton.disabled = true;
+  showLikeStatus('Recording your like…');
+  try {
+    const response = await fetch(`${likeApi}/hit/${likeCounterKey}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Like could not be recorded');
+    const data = await response.json();
+    displayLikeCount(data.value);
+    rememberLike();
+    setLikedState();
+    showLikeStatus('Thank you for your encouragement.');
+  } catch {
+    likeButton.disabled = false;
+    showLikeStatus('Your like could not be recorded. Please try again.');
+  }
+});
+
+if (hasLiked()) setLikedState();
+loadLikeCount();
+

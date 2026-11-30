@@ -1,6 +1,6 @@
 # AGU 2026 · Air quality research film
 
-A mobile-first, static research-video page for a conference poster. No build step, framework, or remote fonts. The optional shared page-view counter is the only third-party script.
+A mobile-first, static research-video page for a conference poster. No build step, framework, or remote fonts. The page-view and like counters are optional third-party services.
 
 ## Publish on GitHub Pages
 
@@ -12,7 +12,7 @@ For this project, the repository is https://github.com/Einsgengwu/agu2026-air-qu
 
 ## Maintain
 
-- **Text:** edit `index.html`. Research wording is based on the supplied conference abstract; that source document is not distributed.
+- **Text:** edit `index.html`. The key takeaways were synthesized from the supplied full paper; that source PDF is not distributed by this repository.
 - **Video:** replace `assets/research-introduction.mp4`. Change `?v=2` to `?v=3` in all video URLs in `index.html` to refresh cached copies. Commit and push. Keep the page URL unchanged: the printed QR stays valid.
 - **Cover:** replace `assets/video-poster.jpg` with a 16:9 image and update its filename if cache refresh is needed.
 - **Poster / paper:** add actual public HTTPS URLs to the `resources` array at the top of `script.js`, e.g. `{ label: 'View the full poster', url: 'https://your-real-domain/poster.pdf' }`. Empty resources stay hidden. No placeholder links are displayed.
@@ -51,3 +51,9 @@ Generate QR files only from the confirmed final HTTPS webpage URL. Use SVG for p
 The footer shows this page's cumulative views using [Vercount](https://www.vercount.one/) and its public asynchronous script. Counts start being collected when this integration is enabled; no earlier history is reconstructed. Reloads and repeat visits may count again, and setup/verification visits are included. This measures page views, not unique attendees or video plays. Script blocking and service availability can affect counts; this is an approximate public indicator, not an audited attendance metric.
 
 The Vercount script makes a request with the page URL; like other network services it receives connection metadata including the visitor IP address. Its current script sets a host-level visitor cookie and caches counter data in local storage. If no count is available, the footer says Unavailable. Counter failures do not prevent video playback. To disable it, remove the events.vercount.one script and the view-counter span from index.html. Website content, poster files and video are not uploaded to the counter service.
+
+## Like counter
+
+The like button is separate from page views. It uses the public [CountAPI](https://countapi.mileshilliard.com/) endpoint and a browser-local marker so one browser profile can normally like once. The shared count begins at zero when the first like is recorded. Clearing site data or using another device can permit another like, and a public counter can be manipulated, so this is an informal sign of interest rather than a survey or an audited metric.
+
+CountAPI receives the counter key and normal connection metadata, including the visitor IP address. No website content, paper, or video is uploaded. If the service is unavailable, the page and video still work and the button reports that the like could not be recorded. To disable likes, remove the engagement block from `index.html` and the like-counter section from `script.js`.
