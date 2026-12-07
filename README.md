@@ -12,6 +12,8 @@ For this project, the repository is https://github.com/Einsgengwu/agu2026-air-qu
 
 ## Maintain
 
+- **Poster:** `assets/Poster_AGU2026.pdf` is the supplied original PDF. The homepage offers a lazy-loaded 1400 px JPEG preview; `poster.html` displays a 4800 px JPEG with Fit/2x/4x/8x controls, scroll/swipe, and native pinch zoom. The original PDF remains available as a separate link. Viewing the poster does not require saving a PDF. To update it, replace the PDF and regenerate both JPEGs from page 1, preserving their names and dimensions (or update the HTML dimensions). The homepage and printed QR destination stay unchanged.
+
 - **Text:** edit `index.html`. The key takeaways were synthesized from the supplied full paper; that source PDF is not distributed by this repository.
 - **Video:** replace `assets/research-introduction.mp4`. Change `?v=2` to `?v=3` in all video URLs in `index.html` to refresh cached copies. Commit and push. Keep the page URL unchanged: the printed QR stays valid.
 - **Cover:** replace `assets/video-poster.jpg` with a 16:9 image and update its filename if cache refresh is needed.
